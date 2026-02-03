@@ -128,6 +128,21 @@
             margin-bottom: 5px;
             padding-bottom: 5px;
         }
+        /* --- JULIAN'S MOBILE FILE FIX --- */
+@media (max-width: 600px) {
+    /* Force long file names to wrap on small screens */
+    ul li a {
+        white-space: normal !important;  /* Allow wrapping to a new line */
+        word-break: break-all !important; /* Force break long words if needed */
+        overflow-wrap: anywhere !important; /* Modern browser support for breaking */
+        display: block !important;       /* Make the box fill the width */
+        width: 100%;                     /* Ensure it doesn't overflow */
+        box-sizing: border-box;          /* Keep padding inside the box */
+        font-size: 0.85rem;              /* Shrink text slightly for mobile */
+        line-height: 1.4;                /* readable spacing */
+    }
+}
+        
     </style>
 </head>
 <body>
