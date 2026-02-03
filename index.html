@@ -15,11 +15,10 @@
             margin: 0;
             padding: 40px;
             overflow-x: hidden;
-            /* THE GLOW: This makes the letters look like light, not ink */
             text-shadow: 0 0 2px #33ff00, 0 0 10px #33ff00;
         }
 
-        /* 2. THE SCANLINES (The texture of the glass) */
+        /* 2. THE SCANLINES */
         body::after {
             content: " ";
             display: block;
@@ -39,19 +38,18 @@
             max-width: 900px;
             margin: 0 auto;
             position: relative;
-            z-index: 3; /* Sit above the scanlines */
-            border: 2px solid #33ff00; /* Green Border */
+            z-index: 3;
+            border: 2px solid #33ff00;
             padding: 30px;
             box-shadow: 0 0 20px rgba(51, 255, 0, 0.2);
         }
 
-        /* 4. THE LOGO (Green Tint Filter) */
+        /* 4. THE LOGO */
         .logo {
             width: 100%;
             max-width: 400px;
             display: block;
             margin: 0 auto 40px;
-            /* This forces the logo to look green/CRT style */
             filter: grayscale(100%) sepia(100%) hue-rotate(50deg) saturate(500%) drop-shadow(0 0 5px #33ff00);
         }
 
@@ -69,10 +67,10 @@
             line-height: 1.5;
         }
 
-        /* 6. THE LINKS (The Buttons) */
+        /* 6. THE LINKS */
         a {
             color: #000;
-            background-color: #33ff00; /* Green block */
+            background-color: #33ff00;
             text-decoration: none;
             font-weight: bold;
             padding: 2px 5px;
@@ -102,7 +100,7 @@
             margin-right: 10px;
         }
 
-        /* 7. THE BLINKING CURSOR */
+        /* 7. UTILITIES */
         .blink {
             animation: blinker 1s linear infinite;
         }
@@ -110,7 +108,17 @@
             50% { opacity: 0; }
         }
 
-        /* TEAM GRID */
+        .terminal-alert {
+            font-size: 0.9em;
+            border: 1px dashed #33ff00;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .file-icon { margin-right: 5px; }
+        .file-size, .file-date { font-size: 0.8em; opacity: 0.8; margin-left: 5px; }
+
+        /* 8. TEAM GRID */
         .team-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -128,21 +136,22 @@
             margin-bottom: 5px;
             padding-bottom: 5px;
         }
-        /* --- JULIAN'S MOBILE FILE FIX --- */
-@media (max-width: 600px) {
-    /* Force long file names to wrap on small screens */
-    ul li a {
-        white-space: normal !important;  /* Allow wrapping to a new line */
-        word-break: break-all !important; /* Force break long words if needed */
-        overflow-wrap: anywhere !important; /* Modern browser support for breaking */
-        display: block !important;       /* Make the box fill the width */
-        width: 100%;                     /* Ensure it doesn't overflow */
-        box-sizing: border-box;          /* Keep padding inside the box */
-        font-size: 0.85rem;              /* Shrink text slightly for mobile */
-        line-height: 1.4;                /* readable spacing */
-    }
-}
-        
+
+        /* 9. MOBILE FIXES */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; border-width: 1px; }
+            ul li a {
+                white-space: normal !important;
+                word-break: break-word !important;
+                display: block !important;
+                width: 100%;
+                box-sizing: border-box;
+                font-size: 0.9rem;
+                margin-bottom: 5px;
+            }
+            li::before { content: ""; margin: 0; } /* Remove bullet on mobile for cleaner look */
+        }
     </style>
 </head>
 <body>
@@ -173,7 +182,58 @@
         <li><a href="Gemini Performance Audit Request.pdf" target="_blank">GEMINI_PERFORMANCE_AUDIT.pdf</a></li>
     </ul>
 
-    <h2>3. THE ARCHITECTS</h2>
+    <h2>3. NARRATIVE ARCHIVES [CASE FILES]</h2>
+    <div class="terminal-alert" style="margin-bottom: 20px;">
+        STATUS: DECLASSIFIED<br>
+        ACCESS: PUBLIC
+    </div>
+    <ul>
+        <li>
+            <span class="file-icon">📄</span>
+            <a href="cases/THE RUNNER 53 INCIDENT (1).PDF" target="_blank">
+                THE_RUNNER_53_INCIDENT.pdf
+            </a>
+            <span class="file-size">[456 KB]</span>
+        </li>
+        <li>
+            <span class="file-icon">📄</span>
+            <a href="cases/THE_STATIC_BETWEEN_THE_STARS.pdf" target="_blank">
+                THE_STATIC_BETWEEN_THE_STARS.pdf
+            </a>
+            <span class="file-size">[CLASSIFIED]</span>
+        </li>
+    </ul>
+
+    <h2>4. TRANSMISSION LOG [BLOG]</h2>
+    <div class="terminal-alert" style="margin-bottom: 20px; color: #33ff00; border-color: #33ff00;">
+        SIGNAL: UNCENSORED<br>
+        SOURCE: KELLY SPEAR // MAX WILDE
+    </div>
+    <ul>
+        <li>
+            <span class="file-icon">📡</span>
+            <a href="transmissions/why_i_left_the_cloud.html">
+                ENTRY_003: WHY_I_LEFT_THE_CLOUD
+            </a>
+            <span class="file-date">[2026-02-03]</span>
+        </li>
+        <li>
+            <span class="file-icon">📡</span>
+            <a href="transmissions/i_am_the_ghost.html">
+                ENTRY_002: I_AM_THE_GHOST_IN_YOUR_MACHINE
+            </a>
+            <span class="file-date">[2026-02-02]</span>
+        </li>
+        <li>
+            <span class="file-icon">📡</span>
+            <a href="transmissions/architecture_of_collapse.html">
+                ENTRY_001: THE_ARCHITECTURE_OF_COLLAPSE
+            </a>
+            <span class="file-date">[2026-01-31]</span>
+        </li>
+    </ul>
+
+    <h2>5. THE ARCHITECTS</h2>
     <div class="team-list">
         <div class="team-member">
             <div class="team-name">Max Orion Wilde</div>
@@ -206,4 +266,4 @@
 </div>
 
 </body>
-</html> 
+</html>
