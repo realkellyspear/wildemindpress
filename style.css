@@ -1,4 +1,4 @@
-/* ===== RESET & DOSSIER BASE ===== */
+/* ===== ARCHIVAL DOSSIER THEME ===== */
 * {
     margin: 0;
     padding: 0;
@@ -6,19 +6,19 @@
 }
 
 :root {
-    --bg: #FFFFFF;
-    --text: #0A0A0A;
-    --gray-light: #F9F9F9;
-    --border: 2px solid #0A0A0A;
+    --bg-paper: #fcfcfc;
+    --ink: #0A0A0A;
+    --redacted: #ff3b3b;
+    --gray-border: #e0e0e0;
 }
 
 body {
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: var(--bg-paper);
+    /* SUBTLE PAPER TEXTURE */
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+    color: var(--ink);
     font-family: 'Source Code Pro', monospace;
     line-height: 1.6;
-    padding: 0;
-    margin: 0;
 }
 
 /* ===== TYPOGRAPHY ===== */
@@ -26,90 +26,97 @@ h1, h2, h3, h4 {
     font-family: 'Source Sans 3', sans-serif;
     text-transform: uppercase;
     font-weight: 900;
-    letter-spacing: -1px;
-    margin: 0;
+}
+
+/* ===== DOSSIER ELEMENTS ===== */
+.stamped {
+    border: 3px solid var(--redacted);
+    color: var(--redacted);
+    display: inline-block;
+    padding: 5px 15px;
+    font-family: 'Source Sans 3';
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    margin-bottom: 20px;
+    opacity: 0.8;
 }
 
 /* ===== HEADER ===== */
 .main-header {
-    border-bottom: var(--border);
-    padding: 40px 20px;
+    border-bottom: 4px double var(--ink);
+    padding: 60px 20px;
     text-align: center;
 }
 
 .logo {
-    max-width: 350px;
+    max-width: 400px;
     height: auto;
-    margin-bottom: 20px;
+    filter: contrast(1.2);
 }
 
-.meta-info {
-    font-size: 0.75em;
-    text-transform: uppercase;
-    opacity: 0.8;
-}
-
-/* ===== TRANSMISSION BOX (MAX QUOTE) ===== */
+/* ===== THE TRANSMISSION ===== */
 .transmission-block {
-    max-width: 800px;
+    max-width: 850px;
     margin: 60px auto;
-    padding: 0 20px;
-    border-left: 6px solid var(--text);
-    padding-left: 30px;
+    padding: 40px;
+    background: rgba(0,0,0,0.03);
+    border: 1px dashed var(--ink);
+    position: relative;
 }
 
 .transmission-text {
-    font-size: 1.2em;
-    font-style: italic;
-    margin-bottom: 15px;
+    font-size: 1.15em;
+    font-weight: 500;
+    border-left: 4px solid var(--ink);
+    padding-left: 25px;
 }
 
-/* ===== HUB BUTTONS ===== */
+/* ===== ACTION HUB ===== */
 .action-hub {
-    background-color: var(--text);
-    color: var(--bg);
-    padding: 60px 20px;
+    background-color: var(--ink);
+    color: var(--bg-paper);
+    padding: 50px 20px;
     text-align: center;
 }
 
 .hub-link {
     display: inline-block;
-    color: var(--bg);
-    border: 2px solid var(--bg);
-    padding: 15px 30px;
+    color: var(--bg-paper);
+    border: 2px solid var(--bg-paper);
+    padding: 12px 25px;
     margin: 10px;
     text-decoration: none;
     font-weight: 900;
-    text-transform: uppercase;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Source Sans 3';
+    transition: 0.2s;
 }
 
 .hub-link:hover {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg-paper);
+    color: var(--ink);
 }
 
 /* ===== CONTENT SECTIONS ===== */
 .section {
     max-width: 1100px;
-    margin: 80px auto;
+    margin: 100px auto;
     padding: 0 20px;
 }
 
 .section-label {
-    border-bottom: var(--border);
-    margin-bottom: 40px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 50px;
     padding-bottom: 10px;
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
 }
 
-/* ===== CARD GRID (MOBILE FRIENDLY) ===== */
+/* ===== THE FIX: IMAGE CLIPPING ===== */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 40px;
+    gap: 50px;
 }
 
 .card {
@@ -121,47 +128,49 @@ h1, h2, h3, h4 {
 
 .card img {
     width: 100%;
-    border: var(--border);
-    object-fit: cover;
-    margin-bottom: 15px;
+    /* FIX: STOP THE CLIPPING */
+    aspect-ratio: 2/3;
+    object-fit: contain; 
+    background-color: #fff;
+    border: 1px solid var(--gray-border);
+    padding: 10px; /* Gives the books a "physical" feel */
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
 }
 
-.thumb-2-3 { aspect-ratio: 2/3; }
-.thumb-1-1 { aspect-ratio: 1/1; }
+.thumb-1-1 { aspect-ratio: 1/1 !important; }
 
 .item-title {
     font-weight: 900;
-    text-transform: uppercase;
-    font-size: 1.1em;
+    font-size: 1em;
+    border-top: 1px solid var(--ink);
+    padding-top: 10px;
 }
 
 /* ===== ARCHITECT FOOTER ===== */
 .architect-footer {
-    background-color: var(--gray-light);
-    border-top: var(--border);
+    border-top: 4px double var(--ink);
+    background: #f4f4f4;
     padding: 80px 20px;
-    text-align: center;
 }
 
 .id-badge-row {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    margin-top: 40px;
+    gap: 40px;
+    margin-top: 50px;
     flex-wrap: wrap;
 }
 
 .id-badge {
-    width: 140px;
-    border: 1px solid var(--text);
-    filter: grayscale(100%);
+    width: 150px;
+    border: 2px solid var(--ink);
+    filter: grayscale(100%) contrast(1.1);
 }
 
 footer {
-    padding: 40px;
+    padding: 60px;
     text-align: center;
     font-size: 0.8em;
-    opacity: 0.6;
-    text-transform: uppercase;
+    font-family: 'Source Sans 3';
 }
-
