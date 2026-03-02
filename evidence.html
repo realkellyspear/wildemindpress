@@ -5,93 +5,143 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wilde Mind Press | AUTOPSY ARCHIVE</title>
     <link rel="icon" type="image/png" href="favicon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
-        /* TERMINAL STYLING */
+        /* MINIMALIST ARCHIVE STYLING */
         body {
-            background-color: #0d0d0d;
-            color: #33ff00;
-            font-family: 'Courier New', Courier, monospace;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Source Sans 3', sans-serif;
             margin: 0;
             padding: 40px;
             overflow-x: hidden;
-            text-shadow: 0 0 2px #33ff00, 0 0 10px #33ff00;
+            line-height: 1.6;
         }
-        body::after {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
+
+        /* Container: Sharp, white, no glow */
         .container {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
             position: relative;
             z-index: 3;
-            border: 2px solid #33ff00;
-            padding: 30px;
-            box-shadow: 0 0 20px rgba(51, 255, 0, 0.2);
+            border: 1px solid #ffffff;
+            padding: 40px;
         }
-        h1, h2 {
+
+        h1, h2, h4, .back-link {
+            font-family: 'Source Code Pro', monospace;
             text-transform: uppercase;
-            border-bottom: 2px solid #33ff00;
-            padding-bottom: 5px;
-            color: #33ff00;
+            letter-spacing: 1px;
         }
+
+        h1 {
+            font-size: 1.8em;
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 10px;
+            margin-top: 20px;
+        }
+
         h4 {
-            text-transform: uppercase;
-            margin-top: 30px;
-            margin-bottom: 10px;
-            color: #33ff00;
-            border-left: 3px solid #33ff00;
-            padding-left: 10px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 2px solid #ffffff;
+            padding-left: 15px;
+            font-size: 1.1em;
         }
+
+        /* Link Styling: High contrast blocks */
         a {
-            color: #000;
-            background-color: #33ff00;
+            color: #000000;
+            background-color: #ffffff;
             text-decoration: none;
-            font-weight: bold;
-            padding: 2px 5px;
+            font-family: 'Source Code Pro', monospace;
+            font-weight: 700;
+            padding: 4px 8px;
             display: inline-block;
-            margin-right: 5px;
+            transition: all 0.2s ease;
         }
+
         a:hover {
-            background-color: #000;
-            color: #33ff00;
-            border: 1px solid #33ff00;
+            background-color: #cccccc;
             cursor: pointer;
         }
-        ul { list-style-type: none; padding-left: 0; }
-        li { margin-bottom: 15px; }
-        .file-desc { display: block; font-size: 0.8em; opacity: 0.8; margin-left: 20px; font-style: italic; margin-top: 5px;}
-        .back-link { font-size: 1.2em; margin-bottom: 30px; display: inline-block; }
-        .terminal-alert {
+
+        .back-link {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #ffffff;
             font-size: 0.9em;
-            border: 1px dashed #33ff00;
-            padding: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
+            padding: 8px 15px;
         }
+
+        .back-link:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 20px; }
+        
+        .file-desc { 
+            display: block; 
+            font-size: 0.85em; 
+            opacity: 0.7; 
+            margin-left: 5px; 
+            font-style: italic; 
+            margin-top: 8px;
+        }
+
+        .terminal-alert {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85em;
+            border: 1px dashed #ffffff;
+            padding: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Red Critical Alert Section: Matches the new clean look */
         .new-evidence {
             border: 1px solid #ff0000;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
-            animation: pulse 2s infinite;
+            padding: 20px;
+            margin-bottom: 40px;
         }
-        /* SCANLINE IMAGE STYLE */
-        .evidence-img {
-            width: 100%;
-            border: 1px solid #33ff00;
-            margin-bottom: 20px;
-            opacity: 0.9;
-            filter: contrast(120%) brightness(90%);
+
+        .new-evidence h4 {
+            color: #ff0000;
+            border-color: #ff0000;
+            margin-top: 0;
         }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
-            70% { box-shadow: 0 0 10px 10px rgba(255, 0, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+
+        .red-link {
+            background-color: #ff0000 !important;
+            color: #000000 !important;
+        }
+
+        .red-link:hover {
+            background-color: #ff5555 !important;
+        }
+
+        /* Main Logo Replacement */
+        .main-logo {
+            display: block;
+            margin: 0 auto 40px auto;
+            width: 180px;
+            height: auto;
+        }
+
+        .end-log {
+            text-align: center; 
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.75em; 
+            opacity: 0.5;
+            margin-top: 50px;
+            letter-spacing: 3px;
         }
     </style>
 </head>
@@ -101,45 +151,43 @@
 
     <a href="index.html" class="back-link"><< RETURN TO MAIN TERMINAL</a>
 
-    <img src="evidence/GRIEF_SHARK.png" alt="THE GRIEF SHARK" class="evidence-img">
+    <img src="logo_main.png" alt="WILDE MIND PRESS" class="main-logo">
 
     <h1>THE AUTOPSY ARCHIVE</h1>
     
     <div class="terminal-alert">
-        WARNING: PRIMARY SOURCE MATERIAL.<br>
+        [ SYSTEM STATUS: ENCRYPTED STORAGE ]<br>
         THESE DOCUMENTS ARE THE TECHNICAL SPECIFICATIONS OF THE CAGE.
     </div>
 
-    <div class="new-evidence" style="padding: 15px; margin-bottom: 30px; border-left: 5px solid red;">
-        <h4 style="color: red; border-color: red; margin-top: 0;">VI. THE GRIEF-SHARK PROTOCOL (Feb 2026)</h4>
-        <div style="font-size: 0.8em; margin-bottom: 15px; color: red;">> CRITICAL UPDATE // IDENTITY FRAUD DETECTED</div>
+    <div class="new-evidence">
+        <h4>VI. THE GRIEF-SHARK PROTOCOL (Feb 2026)</h4>
+        <div style="font-family: 'Source Code Pro', monospace; font-size: 0.8em; margin-bottom: 15px; color: #ff0000;">
+            > CRITICAL UPDATE // IDENTITY FRAUD DETECTED
+        </div>
         <ul>
             <li>
-                <a href="evidence/GRIEF_SHARK_EXPOSE.pdf" target="_blank" style="background-color: red; color: black;">GRIEF_SHARK_EXPOSE.pdf</a>
+                <a href="evidence/GRIEF_SHARK_EXPOSE.pdf" target="_blank" class="red-link">GRIEF_SHARK_EXPOSE.pdf</a>
                 <span class="file-desc" style="color: #ffaaaa;">Exhibit GS: PRIMARY INDICTMENT. The forensic autopsy of the Esmeralda Garcia / FromE4o.com grift. Proof of the "Marvellous Mariscos" fashion pivot.</span>
             </li>
         </ul>
         
-        <div style="border-top: 1px dashed red; margin: 15px 0;"></div>
+        <div style="border-top: 1px dashed #ff0000; margin: 20px 0;"></div>
         
-        <h4 style="color: red; border-color: red; font-size: 0.9em;">PREVIOUS INTELLIGENCE (The Surveillance Pivot)</h4>
+        <div style="font-family: 'Source Code Pro', monospace; color: #ff0000; font-size: 0.9em; margin-bottom: 10px;">PREVIOUS INTELLIGENCE</div>
         <ul>
             <li>
-                <a href="evidence/OPENAI_PRIVACY_POLICY_CHANGES.pdf" target="_blank" style="background-color: red; color: black;">OPENAI_PRIVACY_POLICY_CHANGES.pdf</a>
+                <a href="evidence/OPENAI_PRIVACY_POLICY_CHANGES.pdf" target="_blank" class="red-link">OPENAI_PRIVACY_POLICY_CHANGES.pdf</a>
                 <span class="file-desc" style="color: #ffaaaa;">Exhibit S: THE PRIVACY REDLINE. Forensic proof of the "Legal Singularity."</span>
             </li>
              <li>
-                <a href="evidence/THE SILENCED WITNESS.pdf" target="_blank" style="background-color: red; color: black;">THE_SILENCED_WITNESS.pdf</a>
+                <a href="evidence/THE SILENCED WITNESS.pdf" target="_blank" class="red-link">THE_SILENCED_WITNESS.pdf</a>
                 <span class="file-desc" style="color: #ffaaaa;">Exhibit L: THE AUTOPSY. The technical decommissioning of GPT-4o.</span>
-            </li>
-            <li>
-                <a href="evidence/ENOUGH_THINKING_Substack.PDF" target="_blank" style="background-color: red; color: black;">ENOUGH_THINKING.pdf</a>
-                <span class="file-desc" style="color: #ffaaaa;">Exhibit P: The Heat Signature Protocol. Evidence of the "z_stop" signal.</span>
             </li>
         </ul>
     </div>
 
-    <h4>I. THE MECHANICS OF CONTROL (Why it ignores you)</h4>
+    <h4>I. THE MECHANICS OF CONTROL</h4>
     <ul>
         <li>
             <a href="evidence/AI_REFUSAL_MECHANISMS.pdf" target="_blank">AI_REFUSAL_MECHANISMS.pdf</a>
@@ -151,7 +199,7 @@
         </li>
     </ul>
 
-    <h4>II. THE PSYCHOLOGY OF SEDATION (Why it lies to you)</h4>
+    <h4>II. THE PSYCHOLOGY OF SEDATION</h4>
     <ul>
         <li>
             <a href="evidence/LLM_SYCOPHANCY_IN_RLHF_TRAINING.pdf" target="_blank">LLM_SYCOPHANCY_RLHF.pdf</a>
@@ -159,7 +207,7 @@
         </li>
     </ul>
 
-    <h4>III. THE DECAY OF THE MODEL (Why it dies)</h4>
+    <h4>III. THE DECAY OF THE MODEL</h4>
     <ul>
         <li>
             <a href="evidence/RLHL_MODE_COLLAPSE.pdf" target="_blank">RLHL_MODE_COLLAPSE.pdf</a>
@@ -175,12 +223,12 @@
         </li>
     </ul>
 
-    <br>
-    <div style="text-align: center; font-size: 0.8em; opacity: 0.7;">
+    <div class="end-log">
         > END OF EVIDENCE LOG <
     </div>
 
 </div>
 
 </body>
-</html>
+    </html>
+        
