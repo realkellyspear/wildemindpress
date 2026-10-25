@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<title>GHoSt Pairing Scanner</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --panel: #12121a;
+    --accent: #a855f7;
+    --text: #f5f5f7;
+    --muted: #8b8b98;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  main { width: min(92vw, 420px); text-align: center; }
+  h1 {
+    font-size: 1.6rem;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  #status { color: var(--muted); font-size: 0.95rem; min-height: 2.5em; margin-bottom: 1rem; }
+  video {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  video[hidden] { display: none; }
+  button {
+    margin-top: 1rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:active { filter: brightness(1.2); }
+  #payload {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>GHoSt</h1>
+  <p id="status">Tap below to scan the pairing code on your desktop.</p>
+  <video id="cam" playsinline muted hidden></video>
+  <pre id="payload" hidden></pre>
+  <button id="start" type="button">Scan pairing code</button>
+</main>
+<script>
+const statusEl = document.getElementById("status");
+const video = document.getElementById("cam");
+const payloadEl = document.getElementById("payload");
+const startButton = document.getElementById("start");
+
+let stream = null;
+let scanning = false;
+
+async function startScan() {
+  if (!("BarcodeDetector" in window)) {
+    statusEl.textContent =
+      "This browser has no native QR scanner. Use Chrome or Edge on Android.";
+    return;
+  }
+  const detector = new BarcodeDetector({ formats: ["qr_code"] });
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false,
+    });
+  } catch (error) {
+    statusEl.textContent = "Camera permission denied: " + error.message;
+    return;
+  }
+  video.hidden = false;
+  video.srcObject = stream;
+  await video.play();
+  scanning = true;
+  startButton.hidden = true;
+  statusEl.textContent = "Point the camera at the pairing code.";
+  tick(detector);
+}
+
+async function tick(detector) {
+  if (!scanning) return;
+  try {
+    const codes = await detector.detect(video);
+    if (codes.length > 0) {
+      onCode(codes[0].rawValue);
+      return;
+    }
+  } catch (error) {
+    /* frame not ready yet; keep scanning */
+  }
+  requestAnimationFrame(() => tick(detector));
+}
+
+function stopCamera() {
+  scanning = false;
+  if (stream) {
+    for (const track of stream.getTracks()) track.stop();
+    stream = null;
+  }
+  video.srcObject = null;
+  video.hidden = true;
+}
+
+function resolveTarget(raw) {
+  // Pairing payload contract:
+  //   bare URL:  "http://192.168.1.50:8765/#token"
+  //   or JSON:   {"url": "http://192.168.1.50:8765", "token": "..."}
+  try {
+    const data = JSON.parse(raw);
+    if (typeof data.url === "string" && data.url.startsWith("http")) {
+      return data.token ? `${data.url}#${data.token}` : data.url;
+    }
+    return null;
+  } catch {
+    return raw.startsWith("http") ? raw : null;
+  }
+}
+
+function onCode(raw) {
+  stopCamera();
+  const target = resolveTarget(raw);
+  if (target === null) {
+    statusEl.textContent = "Unrecognized pairing code. Try again.";
+    payloadEl.hidden = false;
+    payloadEl.textContent = raw;
+    startButton.hidden = false;
+    return;
+  }
+  statusEl.textContent = "Pairing code accepted. Connecting to GHoSt…";
+  location.assign(target);
+}
+
+startButton.addEventListener("click", startScan);
+</script>
+</body>
+</html>
