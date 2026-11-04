@@ -588,13 +588,35 @@
         return arr;
     }
 
-    /* Build a run: shuffled question order + shuffled options per question */
+    /* Balanced slot assignment: across the 12 questions, every profile's
+       answers land exactly 4x in slot A, 4x in B, and 4x in C (in random
+       order), so answer letters can never cluster into a visible pattern. */
+    function balancedSlots() {
+        var assign, p, q, counts, ok;
+        do {
+            assign = [];
+            for (q = 0; q < BANK.length; q++) { assign.push(shuffle([0, 1, 2])); }
+            ok = true;
+            for (p = 0; p < 3 && ok; p++) {
+                counts = [0, 0, 0];
+                for (q = 0; q < BANK.length; q++) { counts[assign[q][p]]++; }
+                if (counts[0] !== 4 || counts[1] !== 4 || counts[2] !== 4) { ok = false; }
+            }
+        } while (!ok);
+        return assign;
+    }
+
+    /* Build a run: shuffled question order + balanced shuffled option slots.
+       Relies on BANK options always being ordered [anchor, connector, architect]. */
     function buildRun() {
-        var questions = BANK.map(function (q) {
+        var assign = balancedSlots();
+        var questions = BANK.map(function (q, qi) {
+            var placed = [null, null, null];
+            q.options.forEach(function (opt, oi) { placed[assign[qi][oi]] = opt; });
             return {
                 title: q.title,
                 scenario: q.scenario,
-                options: shuffle(q.options.slice())
+                options: placed
             };
         });
         return shuffle(questions);
