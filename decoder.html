@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DECODER | Wilde Mind Press</title>
+
+    <meta name="description" content="The Cognitive Architecture Assessment. Twelve questions. Three profiles. Find out how your mind is wired.">
+    <meta property="og:title" content="THE DECODER | Cognitive Architecture Assessment">
+    <meta property="og:description" content="Twelve questions. Three profiles. Find out how your mind is wired.">
+    <meta property="og:url" content="https://wildemindpress.com/decoder">
+    <link rel="canonical" href="https://wildemindpress.com/decoder">
+
+    <link rel="icon" type="image/png" href="favicon_new.png">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0c0f;
+            --bg-panel: #121217;
+            --ink: #f4f4f6;
+            --ink-dim: #8b8b96;
+            --purple: #a855f7;
+            --purple-bright: #c084fc;
+            --purple-glow: rgba(168, 85, 247, 0.35);
+            --line: #26262e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Source Sans 3', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background: subtle grid + purple haze */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 50% -10%, rgba(168, 85, 247, 0.12), transparent 70%),
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: auto, 48px 48px, 48px 48px;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 760px;
+            padding: 48px 24px 96px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 16px;
+            margin-bottom: 48px;
+        }
+
+        .topbar .brand {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 0.8rem;
+        }
+
+        .topbar .brand span { color: var(--purple); }
+
+        .topbar .ref {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--ink-dim);
+            letter-spacing: 0.15em;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen { display: none; animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+        .screen.active { display: block; }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== INTRO ===== */
+        .kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--purple-bright);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+        }
+
+        h1 .accent {
+            color: var(--purple);
+            text-shadow: 0 0 40px var(--purple-glow);
+        }
+
+        .lede {
+            color: var(--ink-dim);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 560px;
+            margin-bottom: 16px;
+        }
+
+        .lede strong { color: var(--ink); font-weight: 700; }
+
+        .stat-row {
+            display: flex;
+            gap: 32px;
+            margin: 36px 0 44px;
+            flex-wrap: wrap;
+        }
+
+        .stat .num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--purple);
+        }
+
+        .stat .lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--purple);
+            border: none;
+            padding: 18px 42px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--purple-bright);
+            box-shadow: 0 0 32px var(--purple-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--purple);
+            color: var(--purple-bright);
+            box-shadow: none;
+        }
+
+        /* ===== QUIZ ===== */
+        .progress-wrap { margin-bottom: 40px; }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            margin-bottom: 10px;
+        }
+
+        .progress-track {
+            height: 2px;
+            background: var(--line);
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 0%;
+            background: var(--purple);
+            box-shadow: 0 0 12px var(--purple-glow);
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .q-title {
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--purple-bright);
+            margin-bottom: 14px;
+        }
+
+        .q-scenario {
+            font-size: clamp(1.3rem, 4vw, 1.7rem);
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 36px;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 12px; }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+            text-align: left;
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            padding: 20px 22px;
+            color: var(--ink);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 1.02rem;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .option .marker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ink-dim);
+            border: 1px solid var(--line);
+            padding: 4px 8px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover, .option:focus-visible {
+            border-color: var(--purple);
+            background: #16121d;
+            transform: translateX(4px);
+            outline: none;
+        }
+
+        .option:hover .marker, .option:focus-visible .marker {
+            border-color: var(--purple);
+            color: var(--purple-bright);
+        }
+
+        .option.selected {
+            border-color: var(--purple);
+            background: #1a1424;
+        }
+
+        .option.selected .marker {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: var(--bg);
+        }
+
+        /* ===== RESULTS ===== */
+        .result-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            margin-bottom: 18px;
+        }
+
+        .result-name {
+            font-size: clamp(2.6rem, 9vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            color: var(--purple);
+            text-shadow: 0 0 60px var(--purple-glow);
+            margin-bottom: 32px;
+        }
+
+        .result-body {
+            color: #cfcfd8;
+            font-size: 1.12rem;
+            line-height: 1.75;
+            margin-bottom: 44px;
+            max-width: 620px;
+        }
+
+        .breakdown { margin-bottom: 48px; }
+
+        .breakdown-row { margin-bottom: 18px; }
+
+        .breakdown-head {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .breakdown-head .pct { color: var(--purple-bright); }
+
+        .bar-track { height: 3px; background: var(--line); position: relative; }
+
+        .bar-fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 0%;
+            background: var(--purple);
+            box-shadow: 0 0 10px var(--purple-glow);
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .result-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        footer {
+            margin-top: auto;
+            padding-top: 64px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            text-align: center;
+        }
+
+        footer a { color: var(--purple-bright); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="shell">
+    <div class="topbar">
+        <div class="brand">WILDE MIND PRESS <span>//</span> DECODER</div>
+        <div class="ref">ASSESSMENT_COG-ARC-12</div>
+    </div>
+
+    <!-- INTRO -->
+    <section id="screen-intro" class="screen active">
+        <div class="kicker">The Cognitive Architecture Assessment</div>
+        <h1>How is your mind <span class="accent">wired?</span></h1>
+        <p class="lede">
+            Twelve scenarios. Three underlying profiles. This assessment reads the patterns
+            behind your instincts and maps your cognitive architecture to one of three core
+            types: <strong>Anchor</strong>, <strong>Connector</strong>, or <strong>Architect</strong>.
+        </p>
+        <p class="lede">
+            Don't overthink these. Go with your immediate gut reaction — what you actually do,
+            not what you think sounds impressive.
+        </p>
+        <div class="stat-row">
+            <div class="stat"><div class="num">12</div><div class="lbl">Questions</div></div>
+            <div class="stat"><div class="num">03</div><div class="lbl">Profiles</div></div>
+            <div class="stat"><div class="num">~4</div><div class="lbl">Minutes</div></div>
+        </div>
+        <button class="btn" id="btn-start">Begin Assessment</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen">
+        <div class="progress-wrap">
+            <div class="progress-meta">
+                <span id="q-counter">Question 01 / 12</span>
+                <span id="q-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div class="q-title" id="q-title"></div>
+        <div class="q-scenario" id="q-scenario"></div>
+        <div class="options" id="q-options"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+        <div class="result-label">Analysis Complete // Dominant Profile</div>
+        <div class="result-name" id="result-name"></div>
+        <p class="result-body" id="result-body"></p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="result-actions">
+            <button class="btn ghost" id="btn-retake">Run It Again</button>
+            <a class="btn ghost" href="/">Back to the Archive</a>
+        </div>
+    </section>
+
+    <footer>
+        Wilde Mind Press // <a href="https://wildemindpress.com">wildemindpress.com</a>
+    </footer>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ============================================================
+       SCORING KEY (internal only — archetype IDs are never rendered)
+       n = anchor, c = connector, x = architect
+       ============================================================ */
+    var BANK = [
+        {
+            title: 'The Weekend Block',
+            scenario: 'You wake up on a Saturday with zero obligations, no plans, and no one expecting anything from you. How does the day actually go?',
+            options: [
+                { k: 'n', text: 'You stick to your usual weekend routine, knock out your normal errands, and enjoy a quiet, predictable day.' },
+                { k: 'c', text: 'You text a bunch of people to see what everyone else is doing so you can plug into the social energy.' },
+                { k: 'x', text: 'You fall down a 14-hour rabbit hole researching something completely random and start sketching out a new project.' }
+            ]
+        },
+        {
+            title: 'The Broken App',
+            scenario: 'You are using a piece of software or an app that crashes every time you try to use a specific feature. What do you do?',
+            options: [
+                { k: 'n', text: 'Stop using that feature, work around it using a standard method, and assume the developers will eventually patch it.' },
+                { k: 'c', text: 'Complain about it in a group chat or leave a frustrated review online to see if other people are dealing with the exact same thing.' },
+                { k: 'x', text: 'Dig into the settings, search the error codes, or try to reverse-engineer why it is failing just to satisfy your own curiosity.' }
+            ]
+        },
+        {
+            title: 'The Sudden Schedule Change',
+            scenario: 'Your entire schedule for the next week — work, responsibilities, daily habits — is completely wiped out and canceled without warning. What is your immediate gut feeling?',
+            options: [
+                { k: 'n', text: 'Severe stress and anxiety. You feel lost without your routine and immediately try to rebuild a predictable schedule.' },
+                { k: 'c', text: 'Panic about your social life and obligations. You worry about how it affects your group and whether people will be upset with you.' },
+                { k: 'x', text: 'A rush of excitement. It is a blank slate, and you immediately start planning a vastly superior way to spend your time.' }
+            ]
+        },
+        {
+            title: 'The Group Project',
+            scenario: 'You are put in charge of organizing a collaborative project with a group of people. What part of the process do you care about the most?',
+            options: [
+                { k: 'n', text: 'Keeping everyone organized, sticking to a clear timeline, and making sure the final product actually gets finished reliably.' },
+                { k: 'c', text: 'Making sure everyone feels heard, keeping the vibe positive, and ensuring the team likes working together.' },
+                { k: 'x', text: 'Tearing into the core problem, figuring out the most efficient system possible, and ignoring office politics entirely.' }
+            ]
+        },
+        {
+            title: 'The Unfamiliar Machine',
+            scenario: 'Someone hands you a complex piece of equipment. It works perfectly, but there are no instructions or labels anywhere on it. What is your first move?',
+            options: [
+                { k: 'n', text: 'Look up a manual or tutorial online. You want to use it correctly for its intended purpose without breaking it.' },
+                { k: 'c', text: 'Call someone over to figure it out together, or take a picture of it to post online and see what people say.' },
+                { k: 'x', text: 'Start pressing every button to see what happens, and look inside to figure out how it is wired.' }
+            ]
+        },
+        {
+            title: 'The Social Disagreement',
+            scenario: 'You express a strong opinion in a room full of people, and the entire group goes silent or openly disagrees with you. How do your internal circuits react?',
+            options: [
+                { k: 'n', text: 'You quietly drop the subject and move on. It is not worth creating unnecessary friction over.' },
+                { k: 'c', text: 'You feel a physical knot in your stomach and start backpedaling to smooth things over so people do not think poorly of you.' },
+                { k: 'x', text: 'You do not care about the social reaction at all; you re-evaluate your data to see if your logic holds up.' }
+            ]
+        },
+        {
+            title: 'The Public Critique',
+            scenario: 'You finish a project you worked hard on. Someone points out a noticeable flaw in front of several other people. How does your brain process this?',
+            options: [
+                { k: 'n', text: 'You make a mental note of the mistake, fix it exactly the way they suggested, and move on. No big deal.' },
+                { k: 'c', text: 'You feel publicly exposed and obsess over the social rejection and embarrassment for days.' },
+                { k: 'x', text: 'You tune out the audience completely, look closely at the flaw, and decide for yourself if their logic is actually valid.' }
+            ]
+        },
+        {
+            title: 'The Boring Tradition',
+            scenario: 'You find yourself participating in a long-standing cultural or social tradition that makes zero logical sense when you inspect it closely. Why do you keep doing it?',
+            options: [
+                { k: 'n', text: 'Because it is what people do. It provides structure, comfort, and a sense of shared continuity.' },
+                { k: 'c', text: 'Because everyone else around you expects it, and stepping out of line would make things awkward.' },
+                { k: 'x', text: 'You usually try to quietly phase it out or mock its absurdity, because doing things out of blind habit offends your brain.' }
+            ]
+        },
+        {
+            title: 'The Driving Force',
+            scenario: 'When you are working late at night to achieve a major goal, what is the core thought keeping you awake?',
+            options: [
+                { k: 'n', text: 'The desire to finish the work so you can lock in a secure, stable, and predictable life.' },
+                { k: 'c', text: 'The anticipation of sharing the win and feeling recognized and valued by the people you respect.' },
+                { k: 'x', text: 'The sheer obsession with cracking the problem. You physically cannot stop until you figure it out.' }
+            ]
+        },
+        {
+            title: 'The Travel Detour',
+            scenario: 'You are driving to a destination, and an unexpected road closure forces you onto an unfamiliar detour with no clear signs. What is your immediate reaction?',
+            options: [
+                { k: 'n', text: 'Frustration. You pull over immediately to look at a GPS map and find the safest, most direct route back to the original plan.' },
+                { k: 'c', text: 'You immediately call a passenger or a friend to vent about the delay and ask if they know a better way around.' },
+                { k: 'x', text: 'Mild amusement. You treat the detour as an impromptu exploration and see where the back roads take you.' }
+            ]
+        },
+        {
+            title: 'The Invisible Achievement',
+            scenario: 'You pull off something genuinely brilliant and difficult, but under the rules of the situation, you are legally or practically barred from telling a single soul or posting about it. How does the win feel?',
+            options: [
+                { k: 'n', text: 'Perfectly fine. The job got done, the objective was met, and you move on to the next task.' },
+                { k: 'c', text: 'Completely hollow. An achievement does not really count if there is no one there to validate it or share the moment.' },
+                { k: 'x', text: 'Even better. The lack of outside noise means you can just enjoy the mechanics of what you built.' }
+            ]
+        },
+        {
+            title: 'The Working Engine',
+            scenario: 'You inherit an old system, process, or machine that is running just fine, but its internal setup is completely messy, inefficient, and backward. What do you do with it?',
+            options: [
+                { k: 'n', text: 'Leave it alone. If it is not broken, you do not touch it. Why invite unnecessary risk?' },
+                { k: 'c', text: 'Ask everyone else on the team if they mind changing it so nobody gets upset by the disruption.' },
+                { k: 'x', text: 'Tear the whole thing down and rebuild it from scratch, because the inefficiency physically offends your sense of design.' }
+            ]
+        }
+    ];
+
+    var PROFILES = {
+        n: {
+            name: 'The Anchor',
+            body: 'You are the foundation that keeps the world from spinning off its axis. While others waste energy chasing chaos, getting distracted by shiny objects, or stressing over social drama, you value reliability, consistency, and execution. You know how to take a proven system and keep it operating flawlessly. You do not need to reinvent the wheel because you are the one making sure the car actually reaches the destination. Your superpower is stability. People rely on your consistency because when the environment gets unpredictable, you are the one who grounds the room, ignores the noise, and gets the actual work done.'
+        },
+        c: {
+            name: 'The Connector',
+            body: 'You are the heartbeat of your network, highly tuned into the social frequency. You possess an incredible radar for how people are feeling and how they perceive the world around them. You thrive on collaboration, empathy, and shared experiences. For you, a victory does not mean anything unless you have people to share it with. Your superpower is emotional intelligence. You understand human dynamics intuitively and excel at building environments where everyone feels seen, heard, and deeply valued. You are the vital glue that holds any group, project, or community together.'
+        },
+        x: {
+            name: 'The Architect',
+            body: 'You are driven by an obsessive, unstoppable need to understand how things work beneath the surface. You do not care about the instruction manual, and you are not heavily swayed by social pressure or traditional expectations. If a system is broken, inefficient, or based on blind tradition, you want to tear it apart and rebuild it from scratch. You operate on pure logic, intense curiosity, and a deep desire to build something better. Your superpower is vision. You see the hidden mechanical rules of reality that everyone else walks right past, and you use them to optimize, innovate, and reconstruct your environment.'
+        }
+    };
+
+    /* Hybrid fallback copy for mathematical ties */
+    var HYBRIDS = {
+        'cn': {
+            name: 'The Anchor & The Connector',
+            body: 'You are a perfect split between the Anchor and the Connector. You value stability, but you require a community to share it with. You do not just build a reliable routine for yourself. You build strong, secure environments specifically to protect the people you care about. You are the ultimate caretaker. People rely on you not just because you get the job done, but because you make sure everyone feels safe and valued while you do it.'
+        },
+        'nx': {
+            name: 'The Anchor & The Architect',
+            body: 'You are a perfect split between the Anchor and the Architect. You want to deconstruct systems, but only to make them run flawlessly. You do not tear things down just for the sake of chaos or curiosity. You optimize. You are the engineer. You look at a broken system, figure out exactly how to fix it, and then lock it into a perfect, unbreakable routine. You demand efficiency and you absolutely refuse to tolerate incompetence.'
+        },
+        'cx': {
+            name: 'The Connector & The Architect',
+            body: 'You are a perfect split between the Connector and the Architect. This is a rare bridge. You understand the complex, cold mechanics of how systems work, but you also intuitively read the human social matrix. You can hack the system while keeping everyone on your side. You are the charismatic visionary. You build incredible new things, and you have the emotional intelligence to actually convince the rest of the world to follow your lead.'
+        },
+        'cnx': {
+            name: 'The Anomaly',
+            body: 'You broke the telemetry. You scored a perfect three-way split across all archetypes. Your brain seamlessly shifts between seeking stability, reading social dynamics, and deconstructing complex systems based entirely on what the immediate situation demands. You do not have a single default mode. You are completely cognitively fluid. You adapt to whatever the environment requires to survive.'
+        }
+    };
+
+    var MARKERS = ['A', 'B', 'C'];
+
+    function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    /* Build a run: shuffled question order + shuffled options per question */
+    function buildRun() {
+        var questions = BANK.map(function (q) {
+            return {
+                title: q.title,
+                scenario: q.scenario,
+                options: shuffle(q.options.slice())
+            };
+        });
+        return shuffle(questions);
+    }
+
+    var screens = {
+        intro: document.getElementById('screen-intro'),
+        quiz: document.getElementById('screen-quiz'),
+        result: document.getElementById('screen-result')
+    };
+
+    var els = {
+        counter: document.getElementById('q-counter'),
+        pct: document.getElementById('q-pct'),
+        fill: document.getElementById('progress-fill'),
+        title: document.getElementById('q-title'),
+        scenario: document.getElementById('q-scenario'),
+        options: document.getElementById('q-options'),
+        resultName: document.getElementById('result-name'),
+        resultBody: document.getElementById('result-body'),
+        breakdown: document.getElementById('breakdown')
+    };
+
+    var run = [];
+    var idx = 0;
+    var scores = { n: 0, c: 0, x: 0 };
+
+    function show(name) {
+        Object.keys(screens).forEach(function (k) { screens[k].classList.remove('active'); });
+        screens[name].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function renderQuestion() {
+        var q = run[idx];
+        var total = run.length;
+        var done = idx; // questions answered so far
+
+        els.counter.textContent = 'Question ' + pad(idx + 1) + ' / ' + pad(total);
+        els.pct.textContent = Math.round((done / total) * 100) + '%';
+        els.fill.style.width = (done / total) * 100 + '%';
+
+        els.title.textContent = '// ' + q.title;
+        els.scenario.textContent = q.scenario;
+        els.options.innerHTML = '';
+
+        q.options.forEach(function (opt, i) {
+            var btn = document.createElement('button');
+            btn.className = 'option';
+            btn.type = 'button';
+
+            var marker = document.createElement('span');
+            marker.className = 'marker';
+            marker.textContent = MARKERS[i];
+
+            var txt = document.createElement('span');
+            txt.textContent = opt.text;
+
+            btn.appendChild(marker);
+            btn.appendChild(txt);
+
+            btn.addEventListener('click', function () {
+                if (idx >= run.length || btn.classList.contains('selected')) { return; }
+                btn.classList.add('selected');
+                scores[opt.k]++;
+                setTimeout(advance, 260);
+            });
+
+            els.options.appendChild(btn);
+        });
+    }
+
+    function advance() {
+        idx++;
+        if (idx < run.length) {
+            renderQuestion();
+        } else {
+            els.options.innerHTML = '';
+            els.fill.style.width = '100%';
+            els.pct.textContent = '100%';
+            setTimeout(renderResult, 350);
+        }
+    }
+
+    function renderResult() {
+        var keys = ['n', 'c', 'x'];
+        var max = Math.max(scores.n, scores.c, scores.x);
+        var winners = keys.filter(function (k) { return scores[k] === max; });
+
+        var profile;
+        if (winners.length === 1) {
+            profile = PROFILES[winners[0]];
+        } else {
+            var code = winners.slice().sort().join('');
+            profile = HYBRIDS[code];
+            document.querySelector('.result-label').textContent = 'Analysis Complete // Hybrid Profile Detected';
+        }
+
+        els.resultName.textContent = profile.name;
+        els.resultBody.textContent = profile.body;
+
+        /* Breakdown bars, sorted high to low */
+        els.breakdown.innerHTML = '';
+        var total = run.length;
+        keys.slice().sort(function (a, b) { return scores[b] - scores[a]; }).forEach(function (k) {
+            var pct = Math.round((scores[k] / total) * 100);
+
+            var row = document.createElement('div');
+            row.className = 'breakdown-row';
+
+            var head = document.createElement('div');
+            head.className = 'breakdown-head';
+            var lbl = document.createElement('span');
+            lbl.textContent = PROFILES[k].name;
+            var val = document.createElement('span');
+            val.className = 'pct';
+            val.textContent = scores[k] + ' / ' + total + ' \u2014 ' + pct + '%';
+            head.appendChild(lbl);
+            head.appendChild(val);
+
+            var track = document.createElement('div');
+            track.className = 'bar-track';
+            var fill = document.createElement('div');
+            fill.className = 'bar-fill';
+            track.appendChild(fill);
+
+            row.appendChild(head);
+            row.appendChild(track);
+            els.breakdown.appendChild(row);
+
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { fill.style.width = pct + '%'; });
+            });
+        });
+
+        show('result');
+    }
+
+    function start() {
+        run = buildRun();
+        idx = 0;
+        scores = { n: 0, c: 0, x: 0 };
+        document.querySelector('.result-label').textContent = 'Analysis Complete // Dominant Profile';
+        show('quiz');
+        renderQuestion();
+    }
+
+    document.getElementById('btn-start').addEventListener('click', start);
+    document.getElementById('btn-retake').addEventListener('click', start);
+})();
+</script>
+
+</body>
+</html>
