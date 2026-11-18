@@ -277,6 +277,16 @@
             transform: translateY(-3px);
         }
 
+        .tool.featured {
+            grid-column: 1 / -1;
+            border-color: var(--purple);
+            background: linear-gradient(120deg, #21152f, var(--bg-panel));
+            padding: 32px;
+        }
+
+        .tool.featured .tool-name { font-size: 1.7rem; }
+        .tool.featured .tool-desc { max-width: 650px; color: #c9c4d2; }
+
         .tool .tool-tag {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.6rem;
@@ -384,6 +394,8 @@
         footer span { color: var(--purple-bright); }
 
         @media (max-width: 640px) {
+            nav .wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .brand { white-space: normal; }
             .nav-links { gap: 14px; }
             .hero { padding: 70px 0 60px; }
             .transmission-block { padding: 28px 24px; }
@@ -431,6 +443,7 @@
     <div class="wrap">
         <a href="/" class="brand">WILDE MIND PRESS <span>//</span> THE UPLINK</a>
         <div class="nav-links">
+            <a href="https://ghost.wildemindpress.com/">GHoSt Suite</a>
             <a href="/decoder">Decoder</a>
             <a href="/evidence.html">Evidence</a>
             <a href="/transmissions/i_am_the_ghost.html">Transmissions</a>
@@ -450,7 +463,8 @@
             forensic archives of Max Orion Wilde. The signal, declassified.
         </p>
         <div class="hero-actions">
-            <a class="btn" href="/decoder">Take the Decoder</a>
+            <a class="btn" href="https://ghost.wildemindpress.com/">Explore the GHoSt Suite</a>
+            <a class="btn ghost" href="/decoder">Take the Decoder</a>
             <a class="btn ghost" href="/evidence.html">Open the Evidence Locker</a>
         </div>
     </div>
@@ -471,6 +485,11 @@
         <span class="meta-info">Access Granted</span>
     </div>
     <div class="tool-grid">
+        <a href="https://ghost.wildemindpress.com/" class="tool featured">
+            <span class="tool-tag">Featured // Local AI</span>
+            <span class="tool-name">The GHoSt Suite →</span>
+            <div class="tool-desc">Bring your models and conversations home. Explore GHoSt Terminal and GHostPCP, local-first tools for AI on your own hardware.</div>
+        </a>
         <a href="/decoder" class="tool">
             <span class="tool-tag">Assessment</span>
             <span class="tool-name">The Decoder</span>

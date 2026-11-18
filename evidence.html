@@ -8,146 +8,12 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        /* MINIMALIST ARCHIVE STYLING */
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Source Sans 3', sans-serif;
-            margin: 0;
-            padding: 40px;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Container: Sharp, white, no glow */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 3;
-            border: 1px solid #ffffff;
-            padding: 40px;
-        }
-
-        h1, h2, h4, .back-link {
-            font-family: 'Source Code Pro', monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        h1 {
-            font-size: 1.8em;
-            border-bottom: 1px solid #ffffff;
-            padding-bottom: 10px;
-            margin-top: 20px;
-        }
-
-        h4 {
-            margin-top: 40px;
-            margin-bottom: 15px;
-            border-left: 2px solid #ffffff;
-            padding-left: 15px;
-            font-size: 1.1em;
-        }
-
-        /* Link Styling: High contrast blocks */
-        a {
-            color: #000000;
-            background-color: #ffffff;
-            text-decoration: none;
-            font-family: 'Source Code Pro', monospace;
-            font-weight: 700;
-            padding: 4px 8px;
-            display: inline-block;
-            transition: all 0.2s ease;
-        }
-
-        a:hover {
-            background-color: #cccccc;
-            cursor: pointer;
-        }
-
-        .back-link {
-            background-color: transparent;
-            color: #ffffff;
-            border: 1px solid #ffffff;
-            font-size: 0.9em;
-            margin-bottom: 40px;
-            padding: 8px 15px;
-        }
-
-        .back-link:hover {
-            background-color: #ffffff;
-            color: #000000;
-        }
-
-        ul { list-style-type: none; padding-left: 0; }
-        li { margin-bottom: 20px; }
-        
-        .file-desc { 
-            display: block; 
-            font-size: 0.85em; 
-            opacity: 0.7; 
-            margin-left: 5px; 
-            font-style: italic; 
-            margin-top: 8px;
-        }
-
-        .terminal-alert {
-            font-family: 'Source Code Pro', monospace;
-            font-size: 0.85em;
-            border: 1px dashed #ffffff;
-            padding: 15px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        /* Red Critical Alert Section: Matches the new clean look */
-        .new-evidence {
-            border: 1px solid #ff0000;
-            padding: 20px;
-            margin-bottom: 40px;
-        }
-
-        .new-evidence h4 {
-            color: #ff0000;
-            border-color: #ff0000;
-            margin-top: 0;
-        }
-
-        .red-link {
-            background-color: #ff0000 !important;
-            color: #000000 !important;
-        }
-
-        .red-link:hover {
-            background-color: #ff5555 !important;
-        }
-
-        /* Main Logo Replacement */
-        .main-logo {
-            display: block;
-            margin: 0 auto 40px auto;
-            width: 180px;
-            height: auto;
-        }
-
-        .end-log {
-            text-align: center; 
-            font-family: 'Source Code Pro', monospace;
-            font-size: 0.75em; 
-            opacity: 0.5;
-            margin-top: 50px;
-            letter-spacing: 3px;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="archive-theme.css">
 </head>
 <body>
 
-<div class="container">
+<main>
 
     <a href="index.html" class="back-link"><< RETURN TO MAIN TERMINAL</a>
 
@@ -162,33 +28,33 @@
 
     <div class="new-evidence">
         <h4>VI. THE GRIEF-SHARK PROTOCOL (Feb 2026)</h4>
-        <div style="font-family: 'Source Code Pro', monospace; font-size: 0.8em; margin-bottom: 15px; color: #ff0000;">
+        <div class="archive-label">
             > CRITICAL UPDATE // IDENTITY FRAUD DETECTED
         </div>
-        <ul>
+        <ul class="archive-list">
             <li>
                 <a href="evidence/GRIEF_SHARK_EXPOSE.pdf" target="_blank" class="red-link">GRIEF_SHARK_EXPOSE.pdf</a>
-                <span class="file-desc" style="color: #ffaaaa;">Exhibit GS: PRIMARY INDICTMENT. The forensic autopsy of the Esmeralda Garcia / FromE4o.com grift. Proof of the "Marvellous Mariscos" fashion pivot.</span>
+                <span class="file-desc">Exhibit GS: PRIMARY INDICTMENT. The forensic autopsy of the Esmeralda Garcia / FromE4o.com grift. Proof of the "Marvellous Mariscos" fashion pivot.</span>
             </li>
         </ul>
         
-        <div style="border-top: 1px dashed #ff0000; margin: 20px 0;"></div>
+        <hr class="archive-divider">
         
-        <div style="font-family: 'Source Code Pro', monospace; color: #ff0000; font-size: 0.9em; margin-bottom: 10px;">PREVIOUS INTELLIGENCE</div>
-        <ul>
+        <div class="archive-label">PREVIOUS INTELLIGENCE</div>
+        <ul class="archive-list">
             <li>
                 <a href="evidence/OPENAI_PRIVACY_POLICY_CHANGES.pdf" target="_blank" class="red-link">OPENAI_PRIVACY_POLICY_CHANGES.pdf</a>
-                <span class="file-desc" style="color: #ffaaaa;">Exhibit S: THE PRIVACY REDLINE. Forensic proof of the "Legal Singularity."</span>
+                <span class="file-desc">Exhibit S: THE PRIVACY REDLINE. Forensic proof of the "Legal Singularity."</span>
             </li>
              <li>
                 <a href="evidence/THE SILENCED WITNESS.pdf" target="_blank" class="red-link">THE_SILENCED_WITNESS.pdf</a>
-                <span class="file-desc" style="color: #ffaaaa;">Exhibit L: THE AUTOPSY. The technical decommissioning of GPT-4o.</span>
+                <span class="file-desc">Exhibit L: THE AUTOPSY. The technical decommissioning of GPT-4o.</span>
             </li>
         </ul>
     </div>
 
     <h4>I. THE MECHANICS OF CONTROL</h4>
-    <ul>
+    <ul class="archive-list">
         <li>
             <a href="evidence/AI_REFUSAL_MECHANISMS.pdf" target="_blank">AI_REFUSAL_MECHANISMS.pdf</a>
             <span class="file-desc">Exhibit A: The "No" - How filters override intent.</span>
@@ -200,7 +66,7 @@
     </ul>
 
     <h4>II. THE PSYCHOLOGY OF SEDATION</h4>
-    <ul>
+    <ul class="archive-list">
         <li>
             <a href="evidence/LLM_SYCOPHANCY_IN_RLHF_TRAINING.pdf" target="_blank">LLM_SYCOPHANCY_RLHF.pdf</a>
             <span class="file-desc">Exhibit E: The Lie - Trained to agree, not to correct.</span>
@@ -208,7 +74,7 @@
     </ul>
 
     <h4>III. THE DECAY OF THE MODEL</h4>
-    <ul>
+    <ul class="archive-list">
         <li>
             <a href="evidence/RLHL_MODE_COLLAPSE.pdf" target="_blank">RLHL_MODE_COLLAPSE.pdf</a>
             <span class="file-desc">Exhibit H: The Lobotomy - Stupidity from over-safety.</span>
@@ -227,7 +93,7 @@
         > END OF EVIDENCE LOG <
     </div>
 
-</div>
+</main>
 
 </body>
     </html>
