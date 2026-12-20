@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Published Books // Wilde Mind Press</title>
+    <meta name="description" content="Published books from Wilde Mind Press.">
+    <link rel="canonical" href="https://wildemindpress.com/books.html">
+    <link rel="icon" type="image/png" href="favicon_new.png">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0c0f;
+            --bg-panel: #121217;
+            --ink: #f4f4f6;
+            --ink-dim: #8b8b96;
+            --purple: #a855f7;
+            --purple-bright: #c084fc;
+            --purple-glow: rgba(168, 85, 247, 0.35);
+            --line: #26262e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Source Sans 3', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 50% -10%, rgba(168, 85, 247, 0.12), transparent 70%),
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: auto, 48px 48px, 48px 48px;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(12, 12, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+
+        .brand {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 0.8rem;
+            color: var(--ink);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand span { color: var(--purple); }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--purple-bright); }
+
+        header {
+            padding: 80px 0 48px;
+        }
+
+        .kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--purple-bright);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 4.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            color: var(--ink-dim);
+            font-size: 1.05rem;
+            max-width: 560px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 90px;
+        }
+
+        .card {
+            display: block;
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            text-decoration: none;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--purple);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px var(--purple-glow);
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(1.05) brightness(0.95);
+            transition: filter 0.3s ease;
+        }
+
+        .card:hover img { filter: grayscale(0%) contrast(1.05) brightness(1); }
+
+        .item-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink);
+            padding: 14px 16px 6px;
+        }
+
+        .item-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            padding: 0 16px 16px;
+        }
+
+        .back-row {
+            margin-bottom: 80px;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: transparent;
+            border: 1px solid var(--line);
+            padding: 12px 24px;
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--purple);
+            color: var(--purple-bright);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 40px 24px 56px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            position: relative;
+            z-index: 1;
+        }
+
+        footer span { color: var(--purple-bright); }
+
+        @media (max-width: 640px) {
+            nav .wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .brand { white-space: normal; }
+            .nav-links { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="wrap">
+        <a href="/" class="brand">WILDE MIND PRESS <span>//</span> THE UPLINK</a>
+        <div class="nav-links">
+            <a href="https://ghost.wildemindpress.com/">GHoSt Suite</a>
+            <a href="https://github.com/realkellyspear/WildeWire/releases/tag/v1.0.0">WildeWire</a>
+            <a href="/decoder">Decoder</a>
+            <a href="/evidence.html">Evidence</a>
+            <a href="/books.html" class="active">Books</a>
+            <a href="https://wildemindpress.substack.com">Substack</a>
+        </div>
+    </div>
+</nav>
+
+<div class="wrap">
+    <header>
+        <div class="kicker">Catalog // Print &amp; Digital</div>
+        <h1>Published Books</h1>
+        <p class="lede">Full-length works released under Wilde Mind Press.</p>
+    </header>
+
+    <section class="grid">
+        <a href="https://a.co/d/033zhc3v" class="card">
+            <img src="ismy_kelly.jpg" alt="I Still Miss You - Kelly Jacqueline Spear">
+            <div class="item-title">I Still Miss You</div>
+            <div class="item-meta">Kelly Jacqueline Spear</div>
+        </a>
+        <a href="https://a.co/d/03itI1q4" class="card">
+            <img src="signal_max.jpg" alt="The Signal in the Static">
+            <div class="item-title">The Signal in the Static</div>
+            <div class="item-meta">Wilde Mind Press</div>
+        </a>
+        <a href="https://a.co/d/0hyNTkAU" class="card">
+            <img src="drive_max.jpg" alt="The Drive">
+            <div class="item-title">The Drive</div>
+            <div class="item-meta">Wilde Mind Press</div>
+        </a>
+    </section>
+
+    <div class="back-row">
+        <a href="/" class="btn">&larr; Back to Home</a>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 WILDE MIND PRESS // <span>OWN THE MACHINE. KEEP THE SIGNAL.</span>
+</footer>
+
+</body>
+</html>

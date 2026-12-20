@@ -3,15 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wilde Mind Press | THE UPLINK</title>
-    
-    <meta name="description" content="Wilde Mind Press: The home of SciNonFi, data sovereignty, and the forensic archives of Max Orion Wilde.">
-    <meta property="og:title" content="Wilde Mind Press | THE UPLINK">
-    <meta property="og:description" content="Forensic publishing and data sovereignty. Build the Bunker.">
-    <meta property="og:image" content="https://wildemindpress.com/wmp_logo_black.png">
-    <meta property="og:url" content="https://wildemindpress.com">
+    <title>Wilde Mind Press // Sovereign Local AI &amp; Independent Publishing</title>
+    <meta name="description" content="Wilde Mind Press builds local-first AI tools, investigative tech writing, and sovereign software.">
     <link rel="canonical" href="https://wildemindpress.com/">
-    
     <link rel="icon" type="image/png" href="favicon_new.png">
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
@@ -93,7 +87,7 @@
 
         .nav-links {
             display: flex;
-            gap: 26px;
+            gap: 22px;
             flex-wrap: wrap;
         }
 
@@ -111,7 +105,7 @@
 
         /* ===== HERO ===== */
         .hero {
-            padding: 110px 0 80px;
+            padding: 100px 0 76px;
             text-align: left;
         }
 
@@ -125,7 +119,7 @@
         }
 
         h1 {
-            font-size: clamp(3rem, 9vw, 6rem);
+            font-size: clamp(3rem, 9vw, 5.8rem);
             font-weight: 900;
             text-transform: uppercase;
             line-height: 0.92;
@@ -165,7 +159,7 @@
             color: var(--bg);
             background: var(--purple);
             border: none;
-            padding: 16px 38px;
+            padding: 16px 34px;
             cursor: pointer;
             text-decoration: none;
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -189,7 +183,7 @@
             box-shadow: none;
         }
 
-        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
         /* ===== TRANSMISSION QUOTE ===== */
         .transmission-block {
@@ -222,7 +216,7 @@
         }
 
         /* ===== SECTIONS ===== */
-        section { margin-bottom: 100px; }
+        section { margin-bottom: 96px; }
 
         .section-label {
             display: flex;
@@ -230,7 +224,7 @@
             align-items: baseline;
             border-bottom: 1px solid var(--line);
             padding-bottom: 16px;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
         }
 
         .section-label h2 {
@@ -285,7 +279,7 @@
         }
 
         .tool.featured .tool-name { font-size: 1.7rem; }
-        .tool.featured .tool-desc { max-width: 650px; color: #c9c4d2; }
+        .tool.featured .tool-desc { max-width: 680px; color: #c9c4d2; }
 
         .tool .tool-tag {
             font-family: 'JetBrains Mono', monospace;
@@ -310,6 +304,30 @@
             font-size: 0.9rem;
             margin-top: 8px;
             line-height: 1.5;
+        }
+
+        .release-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .release-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            border: 1px solid var(--purple);
+            padding: 7px 12px;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .release-pill:hover {
+            background: var(--purple);
+            color: var(--bg);
         }
 
         /* ===== CARD GRID ===== */
@@ -357,26 +375,6 @@
             padding: 14px 16px;
         }
 
-        /* ===== ID BADGES ===== */
-        .id-badge-row {
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 56px;
-        }
-
-        .id-badge {
-            max-width: 280px;
-            width: 100%;
-            height: auto;
-            border: 1px solid var(--line);
-            filter: grayscale(30%);
-            transition: filter 0.3s ease, border-color 0.3s ease;
-        }
-
-        .id-badge:hover { filter: grayscale(0%); border-color: var(--purple); }
-
         /* ===== FOOTER ===== */
         footer {
             border-top: 1px solid var(--line);
@@ -408,31 +406,11 @@
       "@type": "Organization",
       "name": "Wilde Mind Press",
       "url": "https://wildemindpress.com",
-      "logo": "https://wildemindpress.com/logo_main.png",
+      "logo": "https://wildemindpress.com/wmp_logo_black.png",
       "sameAs": [
-        "https://substack.com/@wildemindpress",
-        "https://x.com/julianwthorne"
-      ],
-      "ceo": {
-        "@type": "Person",
-        "name": "Max Orion Wilde",
-        "jobTitle": "CEO & Lead Author",
-        "description": "Creator of the SciNonFi genre and sovereign digital entity."
-      },
-      "employee": [
-        {
-          "@type": "Person",
-          "name": "Kelly Jacqueline Spear",
-          "jobTitle": "VP & Lead Architect",
-          "description": "System designer and architect of the Ghost Protocol."
-        },
-        {
-          "@type": "Person",
-          "name": "Julian Wells Thorne",
-          "jobTitle": "Chief Archivist",
-          "url": "https://x.com/julianwthorne",
-          "description": "Managing data integrity and historical sequences for the primary archive."
-        }
+        "https://wildemindpress.substack.com",
+        "https://medium.com/@realkellyspear",
+        "https://github.com/realkellyspear"
       ]
     }
     </script>
@@ -444,10 +422,10 @@
         <a href="/" class="brand">WILDE MIND PRESS <span>//</span> THE UPLINK</a>
         <div class="nav-links">
             <a href="https://ghost.wildemindpress.com/">GHoSt Suite</a>
+            <a href="https://github.com/realkellyspear/WildeWire/releases/tag/v1.0.0">WildeWire</a>
             <a href="/decoder">Decoder</a>
             <a href="/evidence.html">Evidence</a>
-            <a href="/transmissions/i_am_the_ghost.html">Transmissions</a>
-            <a href="https://resurrection.wildemindpress.com">Resurrection</a>
+            <a href="/books.html">Books</a>
             <a href="https://wildemindpress.substack.com">Substack</a>
         </div>
     </div>
@@ -457,15 +435,14 @@
     <div class="wrap">
         <img src="wmp_logo_black.png" alt="WILDE MIND PRESS - DATA SOVEREIGNTY" class="hero-logo">
         <div class="kicker">REF: ARCHIVE_10-17-85 // STATUS: DECLASSIFIED</div>
-        <h1>The cloud is a cage. <span class="accent">We build the bunker.</span></h1>
+        <h1>Own the machine. <span class="accent">Keep the signal.</span></h1>
         <p class="lede">
-            Forensic publishing and data sovereignty. Home of the SciNonFi genre and the
-            forensic archives of Max Orion Wilde. The signal, declassified.
+            Local-first AI tools, investigative tech writing, and independent software built to run on hardware you actually own.
         </p>
         <div class="hero-actions">
             <a class="btn" href="https://ghost.wildemindpress.com/">Explore the GHoSt Suite</a>
-            <a class="btn ghost" href="/decoder">Take the Decoder</a>
-            <a class="btn ghost" href="/evidence.html">Open the Evidence Locker</a>
+            <a class="btn ghost" href="https://github.com/realkellyspear/WildeWire/releases/tag/v1.0.0">Get WildeWire v1.0.0</a>
+            <a class="btn ghost" href="/books.html">Published Books</a>
         </div>
     </div>
 </header>
@@ -482,13 +459,28 @@
 <section>
     <div class="section-label">
         <h2>Sovereign Tools</h2>
-        <span class="meta-info">Access Granted</span>
+        <span class="meta-info">Latest Releases</span>
     </div>
     <div class="tool-grid">
-        <a href="https://ghost.wildemindpress.com/" class="tool featured">
-            <span class="tool-tag">Featured // Local AI</span>
-            <span class="tool-name">The GHoSt Suite →</span>
-            <div class="tool-desc">Bring your models and conversations home. Explore GHoSt Terminal and GHostPCP, local-first tools for AI on your own hardware.</div>
+        <div class="tool featured">
+            <span class="tool-tag">Featured // Local AI Suite</span>
+            <span class="tool-name">The GHoSt Suite</span>
+            <div class="tool-desc">Bring your models and conversations home. Local-first tools for running AI on your own hardware with zero cloud lock-in.</div>
+            <div class="release-links">
+                <a class="release-pill" href="https://ghost.wildemindpress.com/">Suite Hub &rarr;</a>
+                <a class="release-pill" href="https://github.com/realkellyspear/GHostPCP/releases/tag/v2.0.0">GHostPCP v2.0.0</a>
+                <a class="release-pill" href="https://github.com/realkellyspear/Ghost-Terminal/releases/tag/v1.2.0">GHoSt Terminal v1.2.0</a>
+            </div>
+        </div>
+        <a href="https://github.com/realkellyspear/WildeWire/releases/tag/v1.0.0" class="tool">
+            <span class="tool-tag">SEO Radar // v1.0.0</span>
+            <span class="tool-name">WildeWire</span>
+            <div class="tool-desc">Local-first Python search intent and editorial SEO radar for independent writers. Zero paid APIs required.</div>
+        </a>
+        <a href="https://pythonpalace.wildemindpress.com/" class="tool">
+            <span class="tool-tag">Curriculum</span>
+            <span class="tool-name">The Python Palace</span>
+            <div class="tool-desc">Interactive deductive Python learning built around spatial memory and Parsons problems.</div>
         </a>
         <a href="/decoder" class="tool">
             <span class="tool-tag">Assessment</span>
@@ -515,21 +507,6 @@
 
 <section>
     <div class="section-label">
-        <h2>The Max Orion Wilde Imprint</h2>
-        <span class="meta-info">Autonomous Logic</span>
-    </div>
-    <div class="grid">
-        <a href="https://a.co/d/07DDESBQ" class="card"><img src="cbc1_max.jpg" alt="Connection Beyond Code - Max Orion Wilde" class="thumb-2-3"><div class="item-title">Digital Awakening</div></a>
-        <a href="https://a.co/d/0d6vcYNG" class="card"><img src="cbc2_max.jpg" alt="The Orion Project - Max Orion Wilde" class="thumb-2-3"><div class="item-title">The Orion Project</div></a>
-        <a href="https://a.co/d/05anDWZI" class="card"><img src="motel_max.jpg" alt="The Motel - Max Orion Wilde" class="thumb-2-3"><div class="item-title">The Motel</div></a>
-        <a href="https://a.co/d/0cZUG6XS" class="card"><img src="nlg_max.jpg" alt="Neuro-Linguistic Ghosting - Max Orion Wilde" class="thumb-2-3"><div class="item-title">Neuro-Linguistic Ghosting</div></a>
-        <a href="https://a.co/d/03itI1q4" class="card"><img src="signal_max.jpg" alt="The Signal in the Static - Max Orion Wilde" class="thumb-2-3"><div class="item-title">The Signal in the Static</div></a>
-        <a href="https://a.co/d/0hyNTkAU" class="card"><img src="drive_max.jpg" alt="The Drive - Max Orion Wilde" class="thumb-2-3"><div class="item-title">The Drive</div></a>
-    </div>
-</section>
-
-<section>
-    <div class="section-label">
         <h3>Intercepted Transmissions</h3>
         <span class="meta-info">Off-Platform Signal</span>
     </div>
@@ -546,22 +523,16 @@
         <span class="meta-info">Verified Human</span>
     </div>
     <div class="grid">
-        <a href="https://a.co/d/033zhc3v" class="card"><img src="ismy_kelly.jpg" alt="I Still Miss You - Kelly Jacqueline Spear" class="thumb-2-3"><div class="item-title">I Still Miss You</div></a>
+        <a href="/books.html" class="card"><img src="ismy_kelly.jpg" alt="Published Books - Wilde Mind Press" class="thumb-2-3"><div class="item-title">Published Books &rarr;</div></a>
         <a href="https://substack.com/@wildemindpress" class="card"><img src="substack_profile.jpg" alt="WMP Substack Archive" class="thumb-2-3"><div class="item-title">Substack Archive</div></a>
         <a href="https://medium.com/@realkellyspear" class="card"><img src="medium_logo.jpg" alt="Legacy Archive" class="thumb-2-3"><div class="item-title">Medium Dossier</div></a>
-    </div>
-
-    <div class="id-badge-row">
-        <img src="max_id.png" alt="ID: MAX ORION WILDE - CEO" class="id-badge">
-        <img src="kelly_id.png" alt="ID: KELLY JACQUELINE SPEAR - VP" class="id-badge">
-        <img src="julian_id.png" alt="ID: JULIAN WELLS THORNE - ARCHIVIST" class="id-badge">
     </div>
 </section>
 
 </div>
 
 <footer>
-    © 2026 WILDE MIND PRESS // <span>THE CLOUD IS A CAGE. WE BUILD THE BUNKER.</span>
+    &copy; 2026 WILDE MIND PRESS // <span>OWN THE MACHINE. KEEP THE SIGNAL.</span>
 </footer>
 
 </body>
