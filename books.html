@@ -135,7 +135,8 @@
         }
 
         .card {
-            display: block;
+            display: flex;
+            flex-direction: column;
             background: var(--bg-panel);
             border: 1px solid var(--line);
             text-decoration: none;
@@ -147,6 +148,11 @@
             border-color: var(--purple);
             transform: translateY(-4px);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px var(--purple-glow);
+        }
+
+        .card-cover-link {
+            display: block;
+            text-decoration: none;
         }
 
         .card img {
@@ -177,7 +183,33 @@
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--ink-dim);
+            padding: 0 16px 14px;
+        }
+
+        .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             padding: 0 16px 16px;
+            margin-top: auto;
+        }
+
+        .card-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            border: 1px solid var(--purple);
+            padding: 6px 10px;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .card-pill:hover {
+            background: var(--purple);
+            color: var(--bg);
         }
 
         .back-row {
@@ -250,11 +282,17 @@
     </header>
 
     <section class="grid">
-        <a href="https://a.co/d/02fqU6T6" class="card">
-            <img src="DUST.png" alt="DUST - J.W. Thorne">
+        <div class="card">
+            <a href="https://a.co/d/02fqU6T6" class="card-cover-link">
+                <img src="DUST.png" alt="DUST - J.W. Thorne">
+            </a>
             <div class="item-title">DUST</div>
-            <div class="item-meta">J.W. Thorne // Amazon &amp; ElevenLabs</div>
-        </a>
+            <div class="item-meta">J.W. Thorne</div>
+            <div class="card-links">
+                <a href="https://a.co/d/02fqU6T6" class="card-pill">Amazon</a>
+                <a href="https://elevenreader.io/audiobooks/dust-audiobook/x6CoA84CdOKNe2k02BiN" class="card-pill">ElevenReader</a>
+            </div>
+        </div>
         <a href="https://a.co/d/033zhc3v" class="card">
             <img src="ismy_kelly.jpg" alt="I Still Miss You - Kelly Jacqueline Spear">
             <div class="item-title">I Still Miss You</div>
